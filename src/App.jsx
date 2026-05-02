@@ -1,3 +1,31 @@
+/**
+ * AI Timetable Generator (NEP 2020 Compliant)
+ * 
+ * Purpose: 
+ * This application provides an automated solution for generating academic timetables 
+ * that comply with the New Education Policy (NEP) 2020 guidelines. It handles complex 
+ * constraints such as teacher workload, lab/theory distribution, and room allocation.
+ * 
+ * Features:
+ * - Automated Timetable Generation Engine
+ * - Faculty Workload Management
+ * - Multi-role Access Control (Admin, TTO, Teacher, Student)
+ * - LocalStorage Persistence
+ * - PDF Export Support
+ * 
+ * Requirements:
+ * - React 19+
+ * - lucide-react (Icons)
+ * - jspdf & jspdf-autotable (PDF Generation)
+ * - tailwindcss (Styling)
+ * 
+ * Installation:
+ * npm install lucide-react jspdf jspdf-autotable tailwindcss
+ * 
+ * @author Divit Gupta
+ * @version 1.0.0
+ */
+
 import React, { useState, useEffect } from "react";
 import {
   Calendar,
@@ -20,7 +48,7 @@ import {
   Moon,
 } from "lucide-react";
 
-// PDF Export Libraries (install with: npm install jspdf jspdf-autotable)
+// PDF Export Libraries
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -1116,6 +1144,16 @@ const TimetableGenerator = () => {
     return blocksScheduled * LAB_BLOCK_SIZE;
   };
 
+  /**
+   * Main Timetable Generation Engine
+   * 
+   * This algorithm follows a multi-phase greedy approach with constraint satisfaction:
+   * 1. Validation: Ensures all required data (branches, subjects, teachers) is present.
+   * 2. Phase 1 (Lab Placement): Schedules continuous 2-hour blocks for Labs (high constraint).
+   * 3. Phase 2 (Theory Placement): Schedules theory hours based on teacher availability and workload.
+   * 4. Phase 3 (Counseling): Allocates specialized counseling slots.
+   * 5. Post-Processing: Validates workloads and generates a constraint satisfaction report.
+   */
   const generateTimetable = () => {
     if (currentUser.role !== "TTO") {
       alert("ACCESS DENIED: Only TTO can generate timetables");

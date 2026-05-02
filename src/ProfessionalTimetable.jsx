@@ -1,3 +1,23 @@
+/**
+ * Professional Timetable Rendering Module
+ * 
+ * Purpose:
+ * This component is responsible for rendering a print-ready, professional-grade 
+ * timetable layout. It includes support for high-quality PDF exports and browser 
+ * printing with specific CSS media queries for A4 landscape formatting.
+ * 
+ * Requirements:
+ * - lucide-react (Icons)
+ * - jspdf (PDF Generation)
+ * - html2canvas (DOM to Image conversion)
+ * 
+ * Installation:
+ * npm install lucide-react jspdf html2canvas
+ * 
+ * @author Divit Gupta
+ * @version 1.0.0
+ */
+
 import React from 'react';
 import { Download, Printer } from 'lucide-react';
 import jsPDF from 'jspdf';
