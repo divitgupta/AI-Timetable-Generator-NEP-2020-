@@ -60,7 +60,8 @@ Use the following accounts to test different roles within the application:
 ## 📂 Project Structure
 
 - `src/App.jsx`: Main application logic and core generation engine.
-- `src/ProfessionalTimetable.jsx`: Specialized component for professional timetable rendering and PDF export.
+- `src/components/ProfessionalTimetable.jsx`: Component for professional timetable rendering.
+- `src/styles/`: Application styles (index.css, App.css).
 - `src/assets/`: Static assets and images.
 - `public/`: Public static files.
 
