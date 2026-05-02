@@ -1,21 +1,6 @@
 /**
- * Professional Timetable Rendering Module
- * 
- * Purpose:
- * This component is responsible for rendering a print-ready, professional-grade 
- * timetable layout. It includes support for high-quality PDF exports and browser 
- * printing with specific CSS media queries for A4 landscape formatting.
- * 
- * Requirements:
- * - lucide-react (Icons)
- * - jspdf (PDF Generation)
- * - html2canvas (DOM to Image conversion)
- * 
- * Installation:
- * npm install lucide-react jspdf html2canvas
- * 
- * @author Divit Gupta
- * @version 1.0.0
+ * Professional Timetable Export Component
+ * Renders A4 landscape layout for printing/PDF.
  */
 
 import React from 'react';
@@ -34,6 +19,7 @@ const ProfessionalTimetable = ({
   teacherSubjectMapping,
   isBreakTime
 }) => {
+  // PDF and Print handlers
   const handlePrint = () => {
     window.print();
   };
@@ -87,7 +73,7 @@ const ProfessionalTimetable = ({
     }
   };
 
-  // Get subject color based on type
+  // Helper functions
   const getSubjectColor = (entry) => {
     if (!entry) return '#f9f9f9';
     if (entry.type === 'Lab') return '#f3e8ff';
@@ -95,7 +81,6 @@ const ProfessionalTimetable = ({
     return '#f0f9ff';
   };
 
-  // Get all unique courses from timetable
   const getCoursesFromTimetable = () => {
     const coursesMap = new Map();
 
@@ -173,6 +158,7 @@ const ProfessionalTimetable = ({
         margin: '0 auto',
         overflow: 'hidden'
       }}>
+        {/* --- HEADER SECTION: College Logo & Program Info --- */}
         {/* Header Section */}
         <div style={{
           display: 'grid',
@@ -285,6 +271,7 @@ const ProfessionalTimetable = ({
           </div>
         </div>
 
+        {/* --- MAIN TIMETABLE GRID --- */}
         {/* Timetable Grid */}
         <table style={{
           width: '100%',
@@ -409,6 +396,7 @@ const ProfessionalTimetable = ({
           </tbody>
         </table>
 
+        {/* --- COURSE DETAILS & FOOTER SIGNATURES --- */}
         {/* Course Details Section */}
         <div style={{
           borderTop: '3px solid #000',

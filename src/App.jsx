@@ -1,29 +1,9 @@
 /**
- * AI Timetable Generator (NEP 2020 Compliant)
+ * AI Timetable Generator - NEP 2020 
+ * Automated scheduling for theory and lab classes with workload balancing.
+ * Includes multi-role access and PDF exports.
  * 
- * Purpose: 
- * This application provides an automated solution for generating academic timetables 
- * that comply with the New Education Policy (NEP) 2020 guidelines. It handles complex 
- * constraints such as teacher workload, lab/theory distribution, and room allocation.
- * 
- * Features:
- * - Automated Timetable Generation Engine
- * - Faculty Workload Management
- * - Multi-role Access Control (Admin, TTO, Teacher, Student)
- * - LocalStorage Persistence
- * - PDF Export Support
- * 
- * Requirements:
- * - React 19+
- * - lucide-react (Icons)
- * - jspdf & jspdf-autotable (PDF Generation)
- * - tailwindcss (Styling)
- * 
- * Installation:
- * npm install lucide-react jspdf jspdf-autotable tailwindcss
- * 
- * @author Divit Gupta
- * @version 1.0.0
+ * Dependencies: React 19, Lucide-React, jsPDF, html2canvas
  */
 
 import React, { useState, useEffect } from "react";
@@ -52,7 +32,7 @@ import {
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
-// ==================== DATABASE PERSISTENCE LAYER ====================
+// LocalStorage persistence layer
 // Using localStorage for client-side persistence
 // Can be migrated to SQLite/PostgreSQL backend later
 
@@ -112,7 +92,7 @@ const clearAllDatabase = () => {
   }
 };
 
-// ==================== UTILITY FUNCTIONS ====================
+// Helper utilities
 
 const shuffleArray = (array) => {
   const newArr = [...array];
@@ -201,7 +181,10 @@ const getSortedSlotsByCompactness = (day, candidateSlots, branchId, timetable, t
   return [...candidateSlots].sort((a, b) => getSlotScore(a) - getSlotScore(b));
 };
 
+// Main Timetable Component
 const TimetableGenerator = () => {
+  // State management
+  
   // Authentication & User State
   const [currentUser, setCurrentUser] = useState({
     role: "",
@@ -477,7 +460,8 @@ const TimetableGenerator = () => {
     }
   }, [teacherSubjectMapping]);
 
-  // ==================== IMPROVED TIMETABLE GENERATION LOGIC ====================
+  // Core scheduling logic
+  // IMPROVED TIMETABLE GENERATION LOGIC
 
   const addLog = (message) => {
     const timestamp = new Date().toLocaleTimeString();
@@ -1144,16 +1128,7 @@ const TimetableGenerator = () => {
     return blocksScheduled * LAB_BLOCK_SIZE;
   };
 
-  /**
-   * Main Timetable Generation Engine
-   * 
-   * This algorithm follows a multi-phase greedy approach with constraint satisfaction:
-   * 1. Validation: Ensures all required data (branches, subjects, teachers) is present.
-   * 2. Phase 1 (Lab Placement): Schedules continuous 2-hour blocks for Labs (high constraint).
-   * 3. Phase 2 (Theory Placement): Schedules theory hours based on teacher availability and workload.
-   * 4. Phase 3 (Counseling): Allocates specialized counseling slots.
-   * 5. Post-Processing: Validates workloads and generates a constraint satisfaction report.
-   */
+  // Main Generation Engine (Phase 1: Labs, Phase 2: Theory)
   const generateTimetable = () => {
     if (currentUser.role !== "TTO") {
       alert("ACCESS DENIED: Only TTO can generate timetables");
@@ -1349,7 +1324,7 @@ const TimetableGenerator = () => {
     );
   };
 
-  // ==================== EXPORT FUNCTIONS ====================
+  // Export and print functions
 
   // PDF Export Function
   const exportTimetableToPDF = (branch) => {
@@ -1502,6 +1477,8 @@ const TimetableGenerator = () => {
 
   // ==================== UI HELPER FUNCTIONS ====================
 
+  // ==================== ACTION HANDLERS (CRUD & AUTH) ====================
+  
   const handleLogin = (e) => {
     e.preventDefault();
     const user = users.find(
@@ -1810,7 +1787,7 @@ const TimetableGenerator = () => {
     }
   };
 
-  // ==================== LOGIN UI ====================
+  // Login screen
 
   if (!isAuthenticated) {
     return (
@@ -2244,7 +2221,7 @@ const TimetableGenerator = () => {
 
       {/* Main Content Area */}
       <div style={{ padding: "2rem", maxWidth: "1600px", margin: "0 auto" }}>
-        {/* DASHBOARD */}
+        {/* Dashboard */}
         {activeTab === "dashboard" && (
           <div
             style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
@@ -2362,7 +2339,7 @@ const TimetableGenerator = () => {
           </div>
         )}
 
-        {/* SUBJECTS TAB */}
+        {/* Subjects list */}
         {activeTab === "subjects" &&
           (currentUser.role === "Admin" || currentUser.role === "TTO") && (
             <div
@@ -2725,6 +2702,7 @@ const TimetableGenerator = () => {
           )}
 
         {/* BRANCHES TAB */}
+        {/* --- SECTION: BRANCH MANAGEMENT --- */}
         {activeTab === "branches" &&
           (currentUser.role === "Admin" || currentUser.role === "TTO") && (
             <div
@@ -2951,6 +2929,7 @@ const TimetableGenerator = () => {
           )}
 
         {/* TEACHERS TAB */}
+        {/* --- SECTION: TEACHER MANAGEMENT --- */}
         {activeTab === "teachers" &&
           (currentUser.role === "Admin" || currentUser.role === "TTO") && (
             <div
@@ -3112,6 +3091,7 @@ const TimetableGenerator = () => {
           )}
 
         {/* MAPPING TAB */}
+        {/* --- SECTION: TEACHER-SUBJECT MAPPING --- */}
         {activeTab === "mapping" &&
           (currentUser.role === "Admin" || currentUser.role === "TTO") && (
             <div
@@ -3733,6 +3713,7 @@ const TimetableGenerator = () => {
 
         {/* VIEW TIMETABLE TAB */}
         {
+          {/* --- SECTION: TIMETABLE VIEW --- */}
           activeTab === "view-timetable" &&
           generatedTimetable &&
           canViewTimetable() && (
